@@ -8,13 +8,18 @@ LINE = (
 )
 
 
+def validate(line: str) -> None:
+    """Gate checks: one sentence, 1-160 chars, fern negotiation intact."""
+    assert 1 <= len(line) <= 160, len(line)
+    assert "houseplant" in line and "silent protest" in line
+    assert "negotiate with a fern" in line
+    assert "\n" not in line and line.strip() == line
+    assert line.startswith("Sorry I'm late") and line.endswith("fern.")
+    assert line.count(".") == 1 and len(line.split()) >= 15
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    assert "houseplant" in LINE and "silent protest" in LINE
-    assert "negotiate with a fern" in LINE
-    assert "\n" not in LINE and LINE.strip() == LINE
-    assert LINE.startswith("Sorry I'm late") and LINE.endswith("fern.")
-    assert LINE.count(".") == 1 and len(LINE.split()) >= 15
+    validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
